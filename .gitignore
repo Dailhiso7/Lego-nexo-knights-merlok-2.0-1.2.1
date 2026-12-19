@@ -1,0 +1,13 @@
+# Build outputs & signing keys
+*.apk
+*.obb
+*.idsig
+*.keystore
+*.jks
+dist/
+build/
+apk/build/
+apk/dist/
+
+# Large game data (not stored in Git)
+apk/assets/offline_data.pak

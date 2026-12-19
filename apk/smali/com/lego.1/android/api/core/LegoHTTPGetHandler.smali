@@ -1,0 +1,1501 @@
+.class public Lcom/lego/android/api/core/LegoHTTPGetHandler;
+.super Landroid/os/AsyncTask;
+.source "LegoHTTPGetHandler.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Landroid/os/AsyncTask",
+        "<",
+        "Ljava/lang/String;",
+        "Lcom/lego/android/api/core/TransportProgress;",
+        "Lcom/lego/android/api/core/TransportResult;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field private builder:Ljava/lang/StringBuilder;
+
+.field private contentType:Ljava/lang/String;
+
+.field private ctx:Landroid/content/Context;
+
+.field private httpURLConnection:Ljava/net/HttpURLConnection;
+
+.field private reader:Ljava/io/BufferedReader;
+
+.field private req:Lcom/lego/android/api/core/IAsyncCaller;
+
+.field private requestUrl:Ljava/lang/String;
+
+.field private urlGetVars:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List",
+            "<",
+            "Lorg/apache/http/NameValuePair;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lcom/lego/android/api/core/IAsyncCaller;Landroid/content/Context;Ljava/lang/String;Ljava/util/List;)V
+    .locals 2
+    .param p1, "request"    # Lcom/lego/android/api/core/IAsyncCaller;
+    .param p2, "context"    # Landroid/content/Context;
+    .param p3, "url"    # Ljava/lang/String;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/lego/android/api/core/IAsyncCaller;",
+            "Landroid/content/Context;",
+            "Ljava/lang/String;",
+            "Ljava/util/List",
+            "<",
+            "Lorg/apache/http/NameValuePair;",
+            ">;)V"
+        }
+    .end annotation
+
+    .prologue
+    .local p4, "getVars":Ljava/util/List;, "Ljava/util/List<Lorg/apache/http/NameValuePair;>;"
+    const/4 v1, 0x0
+
+    .line 35
+    invoke-direct {p0}, Landroid/os/AsyncTask;-><init>()V
+
+    .line 25
+    iput-object v1, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->req:Lcom/lego/android/api/core/IAsyncCaller;
+
+    .line 26
+    iput-object v1, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    .line 27
+    iput-object v1, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->urlGetVars:Ljava/util/List;
+
+    .line 36
+    iput-object p1, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->req:Lcom/lego/android/api/core/IAsyncCaller;
+
+    .line 37
+    iput-object p3, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    .line 38
+    iput-object p4, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->urlGetVars:Ljava/util/List;
+
+    .line 39
+    const-string v1, ""
+
+    iput-object v1, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->contentType:Ljava/lang/String;
+
+    .line 40
+    iput-object p2, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->ctx:Landroid/content/Context;
+
+    .line 42
+    invoke-static {}, Landroid/net/http/HttpResponseCache;->getInstalled()Landroid/net/http/HttpResponseCache;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    .line 44
+    new-instance v0, Lcom/lego/android/api/core/CacheUtil;
+
+    invoke-direct {v0}, Lcom/lego/android/api/core/CacheUtil;-><init>()V
+
+    .line 45
+    .local v0, "cacheUtil":Lcom/lego/android/api/core/CacheUtil;
+    invoke-virtual {v0, p2}, Lcom/lego/android/api/core/CacheUtil;->setupCache(Landroid/content/Context;)V
+
+    .line 47
+    .end local v0    # "cacheUtil":Lcom/lego/android/api/core/CacheUtil;
+    :cond_0
+    return-void
+.end method
+
+
+# virtual methods
+.method public SetContentType(Ljava/lang/String;)V
+    .locals 0
+    .param p1, "contentType"    # Ljava/lang/String;
+
+    .prologue
+    .line 51
+    iput-object p1, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->contentType:Ljava/lang/String;
+
+    .line 52
+    return-void
+.end method
+
+.method protected varargs doInBackground([Ljava/lang/String;)Lcom/lego/android/api/core/TransportResult;
+    .locals 18
+    .param p1, "params"    # [Ljava/lang/String;
+
+    .prologue
+    .line 57
+    new-instance v12, Lcom/lego/android/api/core/TransportResult;
+
+    invoke-direct {v12}, Lcom/lego/android/api/core/TransportResult;-><init>()V
+
+    .line 58
+    .local v12, "transportResult":Lcom/lego/android/api/core/TransportResult;
+    new-instance v11, Lcom/lego/android/api/core/TransportProgress;
+
+    invoke-direct {v11}, Lcom/lego/android/api/core/TransportProgress;-><init>()V
+
+    .line 59
+    .local v11, "transportProgress":Lcom/lego/android/api/core/TransportProgress;
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->urlGetVars:Ljava/util/List;
+
+    invoke-interface {v14}, Ljava/util/List;->size()I
+
+    move-result v14
+
+    if-lez v14, :cond_0
+
+    .line 61
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    const-string v15, "?"
+
+    invoke-virtual {v14, v15}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v14
+
+    if-nez v14, :cond_b
+
+    .line 62
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    new-instance v15, Ljava/lang/StringBuilder;
+
+    invoke-static {v14}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v14
+
+    invoke-direct {v15, v14}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v14, "?"
+
+    invoke-virtual {v15, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v14
+
+    invoke-virtual {v14}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v14
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    .line 67
+    :goto_0
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    new-instance v15, Ljava/lang/StringBuilder;
+
+    invoke-static {v14}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v14
+
+    invoke-direct {v15, v14}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->urlGetVars:Ljava/util/List;
+
+    const-string v16, "UTF-8"
+
+    move-object/from16 v0, v16
+
+    invoke-static {v14, v0}, Lorg/apache/http/client/utils/URLEncodedUtils;->format(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v14
+
+    invoke-virtual {v15, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v14
+
+    invoke-virtual {v14}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v14
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    .line 71
+    :cond_0
+    :try_start_0
+    new-instance v13, Ljava/net/URL;
+
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    invoke-direct {v13, v14}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+
+    .line 73
+    .local v13, "urlPathNew":Ljava/net/URL;
+    invoke-virtual {v13}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+
+    move-result-object v14
+
+    check-cast v14, Ljava/net/HttpURLConnection;
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    .line 74
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    sget v15, Lcom/lego/android/api/core/CoreSettings;->TIME_OUT_SOCKET:I
+
+    invoke-virtual {v14, v15}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    .line 75
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    sget v15, Lcom/lego/android/api/core/CoreSettings;->TIME_OUT_CONNECTION:I
+
+    invoke-virtual {v14, v15}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    .line 78
+    invoke-static {}, Landroid/webkit/CookieManager;->getInstance()Landroid/webkit/CookieManager;
+
+    move-result-object v14
+
+    move-object/from16 v0, p0
+
+    iget-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    invoke-virtual {v14, v15}, Landroid/webkit/CookieManager;->getCookie(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 80
+    .local v3, "cookie":Ljava/lang/String;
+    if-eqz v3, :cond_1
+
+    .line 81
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    const-string v15, "Cookie"
+
+    invoke-virtual {v14, v15, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 84
+    :cond_1
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    const-string v15, "GET"
+
+    invoke-virtual {v14, v15}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+
+    .line 85
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->contentType:Ljava/lang/String;
+
+    const-string v15, ""
+
+    if-eq v14, v15, :cond_2
+
+    .line 86
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    const-string v15, "Content-Type"
+
+    const-string v16, "application/json"
+
+    invoke-virtual/range {v14 .. v16}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 88
+    :cond_2
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v14}, Ljava/net/HttpURLConnection;->connect()V
+
+    .line 90
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v14}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result v14
+
+    const/16 v15, 0xc8
+
+    if-ne v14, v15, :cond_12
+
+    .line 92
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v14}, Ljava/net/HttpURLConnection;->getContentLength()I
+
+    move-result v14
+
+    int-to-long v4, v14
+
+    .line 93
+    .local v4, "contentLength":J
+    const-wide/16 v14, -0x1
+
+    cmp-long v14, v4, v14
+
+    if-eqz v14, :cond_3
+
+    .line 94
+    const/4 v14, 0x1
+
+    invoke-static {v14}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v14
+
+    iput-object v14, v11, Lcom/lego/android/api/core/TransportProgress;->isAbleToShowProgress:Ljava/lang/Boolean;
+
+    .line 95
+    iput-wide v4, v11, Lcom/lego/android/api/core/TransportProgress;->totalContentLength:J
+
+    .line 96
+    const-wide/16 v14, 0x0
+
+    iput-wide v14, v11, Lcom/lego/android/api/core/TransportProgress;->recievedContentLength:J
+
+    .line 99
+    :cond_3
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v14}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v14
+
+    if-eqz v14, :cond_7
+
+    .line 102
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v14}, Ljava/net/HttpURLConnection;->getHeaderFields()Ljava/util/Map;
+
+    move-result-object v14
+
+    const-string v15, "Set-Cookie"
+
+    invoke-interface {v14, v15}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Ljava/util/List;
+
+    .line 103
+    .local v6, "cookieList":Ljava/util/List;, "Ljava/util/List<Ljava/lang/String;>;"
+    if-eqz v6, :cond_4
+
+    .line 104
+    invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v14
+
+    :goto_1
+    invoke-interface {v14}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v15
+
+    if-nez v15, :cond_c
+
+    .line 107
+    invoke-static {}, Landroid/webkit/CookieSyncManager;->getInstance()Landroid/webkit/CookieSyncManager;
+
+    move-result-object v14
+
+    invoke-virtual {v14}, Landroid/webkit/CookieSyncManager;->sync()V
+
+    .line 109
+    :cond_4
+    new-instance v2, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v2}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    .line 110
+    .local v2, "buffer":Ljava/io/ByteArrayOutputStream;
+    const-wide/16 v14, -0x1
+
+    cmp-long v14, v4, v14
+
+    if-eqz v14, :cond_5
+
+    .line 111
+    new-instance v2, Ljava/io/ByteArrayOutputStream;
+
+    .end local v2    # "buffer":Ljava/io/ByteArrayOutputStream;
+    long-to-int v14, v4
+
+    invoke-direct {v2, v14}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
+
+    .line 116
+    .restart local v2    # "buffer":Ljava/io/ByteArrayOutputStream;
+    :cond_5
+    const/16 v14, 0x2000
+
+    new-array v9, v14, [B
+
+    .line 118
+    .local v9, "resultByte":[B
+    :goto_2
+    invoke-virtual/range {p0 .. p0}, Lcom/lego/android/api/core/LegoHTTPGetHandler;->isCancelled()Z
+
+    move-result v14
+
+    if-nez v14, :cond_6
+
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v14}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v14
+
+    const/4 v15, 0x0
+
+    array-length v0, v9
+
+    move/from16 v16, v0
+
+    move/from16 v0, v16
+
+    invoke-virtual {v14, v9, v15, v0}, Ljava/io/InputStream;->read([BII)I
+
+    move-result v10
+
+    .local v10, "stream":I
+    const/4 v14, -0x1
+
+    if-ne v10, v14, :cond_f
+
+    .line 124
+    .end local v10    # "stream":I
+    :cond_6
+    invoke-virtual {v2}, Ljava/io/ByteArrayOutputStream;->flush()V
+
+    .line 125
+    invoke-virtual {v2}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+
+    move-result-object v14
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->byteResult:[B
+
+    .line 128
+    .end local v2    # "buffer":Ljava/io/ByteArrayOutputStream;
+    .end local v6    # "cookieList":Ljava/util/List;, "Ljava/util/List<Ljava/lang/String;>;"
+    .end local v9    # "resultByte":[B
+    :cond_7
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v14}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v14
+
+    invoke-virtual {v14}, Ljava/io/InputStream;->close()V
+
+    .line 129
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v14}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_0
+    .catch Ljava/net/MalformedURLException; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Lorg/apache/http/client/ClientProtocolException; {:try_start_0 .. :try_end_0} :catch_2
+    .catch Ljava/net/SocketTimeoutException; {:try_start_0 .. :try_end_0} :catch_4
+    .catch Lorg/apache/http/conn/ConnectTimeoutException; {:try_start_0 .. :try_end_0} :catch_6
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_8
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 158
+    .end local v4    # "contentLength":J
+    :goto_3
+    :try_start_1
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    if-eqz v14, :cond_8
+
+    .line 159
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    invoke-virtual {v14}, Ljava/io/BufferedReader;->close()V
+
+    .line 160
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    .line 162
+    :cond_8
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    if-eqz v14, :cond_9
+
+    .line 163
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    .line 165
+    :cond_9
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    if-eqz v14, :cond_a
+
+    .line 166
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+    :try_end_1
+    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_b
+
+    .line 174
+    .end local v3    # "cookie":Ljava/lang/String;
+    .end local v13    # "urlPathNew":Ljava/net/URL;
+    :cond_a
+    :goto_4
+    return-object v12
+
+    .line 64
+    :cond_b
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    new-instance v15, Ljava/lang/StringBuilder;
+
+    invoke-static {v14}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v14
+
+    invoke-direct {v15, v14}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v14, "&"
+
+    invoke-virtual {v15, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v14
+
+    invoke-virtual {v14}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v14
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    goto/16 :goto_0
+
+    .line 104
+    .restart local v3    # "cookie":Ljava/lang/String;
+    .restart local v4    # "contentLength":J
+    .restart local v6    # "cookieList":Ljava/util/List;, "Ljava/util/List<Ljava/lang/String;>;"
+    .restart local v13    # "urlPathNew":Ljava/net/URL;
+    :cond_c
+    :try_start_2
+    invoke-interface {v14}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Ljava/lang/String;
+
+    .line 105
+    .local v7, "cookieTemp":Ljava/lang/String;
+    invoke-static {}, Landroid/webkit/CookieManager;->getInstance()Landroid/webkit/CookieManager;
+
+    move-result-object v15
+
+    move-object/from16 v0, p0
+
+    iget-object v0, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->requestUrl:Ljava/lang/String;
+
+    move-object/from16 v16, v0
+
+    move-object/from16 v0, v16
+
+    invoke-virtual {v15, v0, v7}, Landroid/webkit/CookieManager;->setCookie(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_2
+    .catch Ljava/net/MalformedURLException; {:try_start_2 .. :try_end_2} :catch_0
+    .catch Lorg/apache/http/client/ClientProtocolException; {:try_start_2 .. :try_end_2} :catch_2
+    .catch Ljava/net/SocketTimeoutException; {:try_start_2 .. :try_end_2} :catch_4
+    .catch Lorg/apache/http/conn/ConnectTimeoutException; {:try_start_2 .. :try_end_2} :catch_6
+    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_8
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    goto/16 :goto_1
+
+    .line 136
+    .end local v3    # "cookie":Ljava/lang/String;
+    .end local v4    # "contentLength":J
+    .end local v6    # "cookieList":Ljava/util/List;, "Ljava/util/List<Ljava/lang/String;>;"
+    .end local v7    # "cookieTemp":Ljava/lang/String;
+    .end local v13    # "urlPathNew":Ljava/net/URL;
+    :catch_0
+    move-exception v8
+
+    .line 137
+    .local v8, "e":Ljava/net/MalformedURLException;
+    :try_start_3
+    sget-object v14, Lcom/lego/android/api/core/ConnectionErrors;->HttpConnectionTimeout:Lcom/lego/android/api/core/ConnectionErrors;
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->error:Lcom/lego/android/api/core/ConnectionErrors;
+
+    .line 138
+    const-string v14, "requested url malformed!"
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->errorMessage:Ljava/lang/String;
+
+    .line 140
+    invoke-virtual {v8}, Ljava/net/MalformedURLException;->printStackTrace()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    .line 158
+    :try_start_4
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    if-eqz v14, :cond_d
+
+    .line 159
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    invoke-virtual {v14}, Ljava/io/BufferedReader;->close()V
+
+    .line 160
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    .line 162
+    :cond_d
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    if-eqz v14, :cond_e
+
+    .line 163
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    .line 165
+    :cond_e
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    if-eqz v14, :cond_a
+
+    .line 166
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+    :try_end_4
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_1
+
+    goto :goto_4
+
+    .line 169
+    :catch_1
+    move-exception v8
+
+    .line 171
+    .local v8, "e":Ljava/io/IOException;
+    invoke-virtual {v8}, Ljava/io/IOException;->printStackTrace()V
+
+    goto :goto_4
+
+    .line 119
+    .end local v8    # "e":Ljava/io/IOException;
+    .restart local v2    # "buffer":Ljava/io/ByteArrayOutputStream;
+    .restart local v3    # "cookie":Ljava/lang/String;
+    .restart local v4    # "contentLength":J
+    .restart local v6    # "cookieList":Ljava/util/List;, "Ljava/util/List<Ljava/lang/String;>;"
+    .restart local v9    # "resultByte":[B
+    .restart local v10    # "stream":I
+    .restart local v13    # "urlPathNew":Ljava/net/URL;
+    :cond_f
+    const/4 v14, 0x0
+
+    :try_start_5
+    invoke-virtual {v2, v9, v14, v10}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+
+    .line 120
+    iget-wide v14, v11, Lcom/lego/android/api/core/TransportProgress;->recievedContentLength:J
+
+    int-to-long v0, v10
+
+    move-wide/from16 v16, v0
+
+    add-long v14, v14, v16
+
+    iput-wide v14, v11, Lcom/lego/android/api/core/TransportProgress;->recievedContentLength:J
+
+    .line 121
+    const/4 v14, 0x1
+
+    new-array v14, v14, [Lcom/lego/android/api/core/TransportProgress;
+
+    const/4 v15, 0x0
+
+    aput-object v11, v14, v15
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v14}, Lcom/lego/android/api/core/LegoHTTPGetHandler;->publishProgress([Ljava/lang/Object;)V
+    :try_end_5
+    .catch Ljava/net/MalformedURLException; {:try_start_5 .. :try_end_5} :catch_0
+    .catch Lorg/apache/http/client/ClientProtocolException; {:try_start_5 .. :try_end_5} :catch_2
+    .catch Ljava/net/SocketTimeoutException; {:try_start_5 .. :try_end_5} :catch_4
+    .catch Lorg/apache/http/conn/ConnectTimeoutException; {:try_start_5 .. :try_end_5} :catch_6
+    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_8
+    .catchall {:try_start_5 .. :try_end_5} :catchall_0
+
+    goto/16 :goto_2
+
+    .line 141
+    .end local v2    # "buffer":Ljava/io/ByteArrayOutputStream;
+    .end local v3    # "cookie":Ljava/lang/String;
+    .end local v4    # "contentLength":J
+    .end local v6    # "cookieList":Ljava/util/List;, "Ljava/util/List<Ljava/lang/String;>;"
+    .end local v9    # "resultByte":[B
+    .end local v10    # "stream":I
+    .end local v13    # "urlPathNew":Ljava/net/URL;
+    :catch_2
+    move-exception v8
+
+    .line 142
+    .local v8, "e":Lorg/apache/http/client/ClientProtocolException;
+    :try_start_6
+    sget-object v14, Lcom/lego/android/api/core/ConnectionErrors;->ResponseError:Lcom/lego/android/api/core/ConnectionErrors;
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->error:Lcom/lego/android/api/core/ConnectionErrors;
+
+    .line 143
+    invoke-virtual {v8}, Lorg/apache/http/client/ClientProtocolException;->getMessage()Ljava/lang/String;
+
+    move-result-object v14
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->errorMessage:Ljava/lang/String;
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_0
+
+    .line 158
+    :try_start_7
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    if-eqz v14, :cond_10
+
+    .line 159
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    invoke-virtual {v14}, Ljava/io/BufferedReader;->close()V
+
+    .line 160
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    .line 162
+    :cond_10
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    if-eqz v14, :cond_11
+
+    .line 163
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    .line 165
+    :cond_11
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    if-eqz v14, :cond_a
+
+    .line 166
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+    :try_end_7
+    .catch Ljava/io/IOException; {:try_start_7 .. :try_end_7} :catch_3
+
+    goto/16 :goto_4
+
+    .line 169
+    :catch_3
+    move-exception v8
+
+    .line 171
+    .local v8, "e":Ljava/io/IOException;
+    invoke-virtual {v8}, Ljava/io/IOException;->printStackTrace()V
+
+    goto/16 :goto_4
+
+    .line 132
+    .end local v8    # "e":Ljava/io/IOException;
+    .restart local v3    # "cookie":Ljava/lang/String;
+    .restart local v13    # "urlPathNew":Ljava/net/URL;
+    :cond_12
+    :try_start_8
+    sget-object v14, Lcom/lego/android/api/core/ConnectionErrors;->ResponseError:Lcom/lego/android/api/core/ConnectionErrors;
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->error:Lcom/lego/android/api/core/ConnectionErrors;
+
+    .line 133
+    new-instance v14, Ljava/lang/StringBuilder;
+
+    const-string v15, "ResponseCode: "
+
+    invoke-direct {v14, v15}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    move-object/from16 v0, p0
+
+    iget-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v15}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result v15
+
+    invoke-virtual {v14, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v14
+
+    const-string v15, " - Response Message: "
+
+    invoke-virtual {v14, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v14
+
+    move-object/from16 v0, p0
+
+    iget-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    invoke-virtual {v15}, Ljava/net/HttpURLConnection;->getResponseMessage()Ljava/lang/String;
+
+    move-result-object v15
+
+    invoke-virtual {v14, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v14
+
+    invoke-virtual {v14}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v14
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->errorMessage:Ljava/lang/String;
+    :try_end_8
+    .catch Ljava/net/MalformedURLException; {:try_start_8 .. :try_end_8} :catch_0
+    .catch Lorg/apache/http/client/ClientProtocolException; {:try_start_8 .. :try_end_8} :catch_2
+    .catch Ljava/net/SocketTimeoutException; {:try_start_8 .. :try_end_8} :catch_4
+    .catch Lorg/apache/http/conn/ConnectTimeoutException; {:try_start_8 .. :try_end_8} :catch_6
+    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_0
+
+    goto/16 :goto_3
+
+    .line 144
+    .end local v3    # "cookie":Ljava/lang/String;
+    .end local v13    # "urlPathNew":Ljava/net/URL;
+    :catch_4
+    move-exception v8
+
+    .line 145
+    .local v8, "e":Ljava/net/SocketTimeoutException;
+    :try_start_9
+    sget-object v14, Lcom/lego/android/api/core/ConnectionErrors;->SocketTimeout:Lcom/lego/android/api/core/ConnectionErrors;
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->error:Lcom/lego/android/api/core/ConnectionErrors;
+
+    .line 146
+    invoke-virtual {v8}, Ljava/net/SocketTimeoutException;->getMessage()Ljava/lang/String;
+
+    move-result-object v14
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->errorMessage:Ljava/lang/String;
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_0
+
+    .line 158
+    :try_start_a
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    if-eqz v14, :cond_13
+
+    .line 159
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    invoke-virtual {v14}, Ljava/io/BufferedReader;->close()V
+
+    .line 160
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    .line 162
+    :cond_13
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    if-eqz v14, :cond_14
+
+    .line 163
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    .line 165
+    :cond_14
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    if-eqz v14, :cond_a
+
+    .line 166
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+    :try_end_a
+    .catch Ljava/io/IOException; {:try_start_a .. :try_end_a} :catch_5
+
+    goto/16 :goto_4
+
+    .line 169
+    :catch_5
+    move-exception v8
+
+    .line 171
+    .local v8, "e":Ljava/io/IOException;
+    invoke-virtual {v8}, Ljava/io/IOException;->printStackTrace()V
+
+    goto/16 :goto_4
+
+    .line 148
+    .end local v8    # "e":Ljava/io/IOException;
+    :catch_6
+    move-exception v8
+
+    .line 149
+    .local v8, "e":Lorg/apache/http/conn/ConnectTimeoutException;
+    :try_start_b
+    sget-object v14, Lcom/lego/android/api/core/ConnectionErrors;->HttpConnectionTimeout:Lcom/lego/android/api/core/ConnectionErrors;
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->error:Lcom/lego/android/api/core/ConnectionErrors;
+
+    .line 150
+    invoke-virtual {v8}, Lorg/apache/http/conn/ConnectTimeoutException;->getMessage()Ljava/lang/String;
+
+    move-result-object v14
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->errorMessage:Ljava/lang/String;
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_0
+
+    .line 158
+    :try_start_c
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    if-eqz v14, :cond_15
+
+    .line 159
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    invoke-virtual {v14}, Ljava/io/BufferedReader;->close()V
+
+    .line 160
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    .line 162
+    :cond_15
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    if-eqz v14, :cond_16
+
+    .line 163
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    .line 165
+    :cond_16
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    if-eqz v14, :cond_a
+
+    .line 166
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+    :try_end_c
+    .catch Ljava/io/IOException; {:try_start_c .. :try_end_c} :catch_7
+
+    goto/16 :goto_4
+
+    .line 169
+    :catch_7
+    move-exception v8
+
+    .line 171
+    .local v8, "e":Ljava/io/IOException;
+    invoke-virtual {v8}, Ljava/io/IOException;->printStackTrace()V
+
+    goto/16 :goto_4
+
+    .line 152
+    .end local v8    # "e":Ljava/io/IOException;
+    :catch_8
+    move-exception v8
+
+    .line 153
+    .restart local v8    # "e":Ljava/io/IOException;
+    :try_start_d
+    sget-object v14, Lcom/lego/android/api/core/ConnectionErrors;->ResponseError:Lcom/lego/android/api/core/ConnectionErrors;
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->error:Lcom/lego/android/api/core/ConnectionErrors;
+
+    .line 154
+    invoke-virtual {v8}, Ljava/io/IOException;->getMessage()Ljava/lang/String;
+
+    move-result-object v14
+
+    iput-object v14, v12, Lcom/lego/android/api/core/TransportResult;->errorMessage:Ljava/lang/String;
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_0
+
+    .line 158
+    :try_start_e
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    if-eqz v14, :cond_17
+
+    .line 159
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    invoke-virtual {v14}, Ljava/io/BufferedReader;->close()V
+
+    .line 160
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    .line 162
+    :cond_17
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    if-eqz v14, :cond_18
+
+    .line 163
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    .line 165
+    :cond_18
+    move-object/from16 v0, p0
+
+    iget-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    if-eqz v14, :cond_a
+
+    .line 166
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v14, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+    :try_end_e
+    .catch Ljava/io/IOException; {:try_start_e .. :try_end_e} :catch_9
+
+    goto/16 :goto_4
+
+    .line 169
+    :catch_9
+    move-exception v8
+
+    .line 171
+    invoke-virtual {v8}, Ljava/io/IOException;->printStackTrace()V
+
+    goto/16 :goto_4
+
+    .line 155
+    .end local v8    # "e":Ljava/io/IOException;
+    :catchall_0
+    move-exception v14
+
+    .line 158
+    :try_start_f
+    move-object/from16 v0, p0
+
+    iget-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    if-eqz v15, :cond_19
+
+    .line 159
+    move-object/from16 v0, p0
+
+    iget-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    invoke-virtual {v15}, Ljava/io/BufferedReader;->close()V
+
+    .line 160
+    const/4 v15, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->reader:Ljava/io/BufferedReader;
+
+    .line 162
+    :cond_19
+    move-object/from16 v0, p0
+
+    iget-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    if-eqz v15, :cond_1a
+
+    .line 163
+    const/4 v15, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->builder:Ljava/lang/StringBuilder;
+
+    .line 165
+    :cond_1a
+    move-object/from16 v0, p0
+
+    iget-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+
+    if-eqz v15, :cond_1b
+
+    .line 166
+    const/4 v15, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-object v15, v0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->httpURLConnection:Ljava/net/HttpURLConnection;
+    :try_end_f
+    .catch Ljava/io/IOException; {:try_start_f .. :try_end_f} :catch_a
+
+    .line 173
+    :cond_1b
+    :goto_5
+    throw v14
+
+    .line 169
+    :catch_a
+    move-exception v8
+
+    .line 171
+    .restart local v8    # "e":Ljava/io/IOException;
+    invoke-virtual {v8}, Ljava/io/IOException;->printStackTrace()V
+
+    goto :goto_5
+
+    .line 169
+    .end local v8    # "e":Ljava/io/IOException;
+    .restart local v3    # "cookie":Ljava/lang/String;
+    .restart local v13    # "urlPathNew":Ljava/net/URL;
+    :catch_b
+    move-exception v8
+
+    .line 171
+    .restart local v8    # "e":Ljava/io/IOException;
+    invoke-virtual {v8}, Ljava/io/IOException;->printStackTrace()V
+
+    goto/16 :goto_4
+.end method
+
+.method protected bridge varargs synthetic doInBackground([Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    .prologue
+    .line 1
+    check-cast p1, [Ljava/lang/String;
+
+    invoke-virtual {p0, p1}, Lcom/lego/android/api/core/LegoHTTPGetHandler;->doInBackground([Ljava/lang/String;)Lcom/lego/android/api/core/TransportResult;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method protected onCancelled()V
+    .locals 1
+
+    .prologue
+    .line 197
+    invoke-super {p0}, Landroid/os/AsyncTask;->onCancelled()V
+
+    .line 198
+    iget-object v0, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->req:Lcom/lego/android/api/core/IAsyncCaller;
+
+    if-eqz v0, :cond_0
+
+    .line 199
+    iget-object v0, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->req:Lcom/lego/android/api/core/IAsyncCaller;
+
+    invoke-interface {v0}, Lcom/lego/android/api/core/IAsyncCaller;->notifyCallerOnRequestCancelled()V
+
+    .line 200
+    :cond_0
+    return-void
+.end method
+
+.method protected onPostExecute(Lcom/lego/android/api/core/TransportResult;)V
+    .locals 3
+    .param p1, "result"    # Lcom/lego/android/api/core/TransportResult;
+
+    .prologue
+    .line 205
+    iget-object v0, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->req:Lcom/lego/android/api/core/IAsyncCaller;
+
+    if-eqz v0, :cond_0
+
+    .line 207
+    iget-object v0, p1, Lcom/lego/android/api/core/TransportResult;->error:Lcom/lego/android/api/core/ConnectionErrors;
+
+    if-eqz v0, :cond_1
+
+    .line 208
+    iget-object v0, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->req:Lcom/lego/android/api/core/IAsyncCaller;
+
+    iget-object v1, p1, Lcom/lego/android/api/core/TransportResult;->error:Lcom/lego/android/api/core/ConnectionErrors;
+
+    iget-object v2, p1, Lcom/lego/android/api/core/TransportResult;->errorMessage:Ljava/lang/String;
+
+    invoke-interface {v0, v1, v2}, Lcom/lego/android/api/core/IAsyncCaller;->notifyCallerOnConnectionFailure(Lcom/lego/android/api/core/ConnectionErrors;Ljava/lang/String;)V
+
+    .line 215
+    :cond_0
+    :goto_0
+    return-void
+
+    .line 212
+    :cond_1
+    iget-object v0, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->req:Lcom/lego/android/api/core/IAsyncCaller;
+
+    iget-object v1, p1, Lcom/lego/android/api/core/TransportResult;->byteResult:[B
+
+    invoke-interface {v0, v1}, Lcom/lego/android/api/core/IAsyncCaller;->notifyCallerOnPostExecute([B)V
+
+    goto :goto_0
+.end method
+
+.method protected bridge synthetic onPostExecute(Ljava/lang/Object;)V
+    .locals 0
+
+    .prologue
+    .line 1
+    check-cast p1, Lcom/lego/android/api/core/TransportResult;
+
+    invoke-virtual {p0, p1}, Lcom/lego/android/api/core/LegoHTTPGetHandler;->onPostExecute(Lcom/lego/android/api/core/TransportResult;)V
+
+    return-void
+.end method
+
+.method protected varargs onProgressUpdate([Lcom/lego/android/api/core/TransportProgress;)V
+    .locals 7
+    .param p1, "values"    # [Lcom/lego/android/api/core/TransportProgress;
+
+    .prologue
+    const-wide/16 v4, 0x0
+
+    const/4 v6, 0x0
+
+    .line 180
+    invoke-super {p0, p1}, Landroid/os/AsyncTask;->onProgressUpdate([Ljava/lang/Object;)V
+
+    .line 182
+    iget-object v2, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->req:Lcom/lego/android/api/core/IAsyncCaller;
+
+    instance-of v2, v2, Lcom/lego/android/api/core/IAsyncCallerWithProgressUpdate;
+
+    if-eqz v2, :cond_0
+
+    .line 183
+    iget-object v1, p0, Lcom/lego/android/api/core/LegoHTTPGetHandler;->req:Lcom/lego/android/api/core/IAsyncCaller;
+
+    check-cast v1, Lcom/lego/android/api/core/IAsyncCallerWithProgressUpdate;
+
+    .line 185
+    .local v1, "r":Lcom/lego/android/api/core/IAsyncCallerWithProgressUpdate;
+    aget-object v2, p1, v6
+
+    iget-wide v2, v2, Lcom/lego/android/api/core/TransportProgress;->recievedContentLength:J
+
+    cmp-long v2, v2, v4
+
+    if-lez v2, :cond_0
+
+    aget-object v2, p1, v6
+
+    iget-wide v2, v2, Lcom/lego/android/api/core/TransportProgress;->totalContentLength:J
+
+    cmp-long v2, v2, v4
+
+    if-lez v2, :cond_0
+
+    .line 186
+    aget-object v2, p1, v6
+
+    iget-wide v2, v2, Lcom/lego/android/api/core/TransportProgress;->recievedContentLength:J
+
+    long-to-double v2, v2
+
+    aget-object v4, p1, v6
+
+    iget-wide v4, v4, Lcom/lego/android/api/core/TransportProgress;->totalContentLength:J
+
+    long-to-double v4, v4
+
+    div-double/2addr v2, v4
+
+    const-wide/high16 v4, 0x4059000000000000L    # 100.0
+
+    mul-double/2addr v2, v4
+
+    double-to-int v0, v2
+
+    .line 187
+    .local v0, "percentage":I
+    aget-object v2, p1, v6
+
+    iget-object v2, v2, Lcom/lego/android/api/core/TransportProgress;->isAbleToShowProgress:Ljava/lang/Boolean;
+
+    invoke-interface {v1, v2, v0}, Lcom/lego/android/api/core/IAsyncCallerWithProgressUpdate;->notifyCallerOnProgressUpdate(Ljava/lang/Boolean;I)V
+
+    .line 193
+    .end local v0    # "percentage":I
+    .end local v1    # "r":Lcom/lego/android/api/core/IAsyncCallerWithProgressUpdate;
+    :cond_0
+    return-void
+.end method
+
+.method protected bridge varargs synthetic onProgressUpdate([Ljava/lang/Object;)V
+    .locals 0
+
+    .prologue
+    .line 1
+    check-cast p1, [Lcom/lego/android/api/core/TransportProgress;
+
+    invoke-virtual {p0, p1}, Lcom/lego/android/api/core/LegoHTTPGetHandler;->onProgressUpdate([Lcom/lego/android/api/core/TransportProgress;)V
+
+    return-void
+.end method

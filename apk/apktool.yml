@@ -1,0 +1,19 @@
+version: 2.11.1
+apkFileName: NexoKnights_1.2.1.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 15
+  targetSdkVersion: 23
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 228068
+  versionName: 1.2.1
+sharedLibrary: false
+sparseResources: false
+compactEntries: false

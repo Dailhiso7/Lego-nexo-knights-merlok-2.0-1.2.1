@@ -5,6 +5,7 @@
 Скачать готовый APK можно в разделе **[Releases](https://github.com/Dailhiso7/Lego-nexo-knights-merlok-2.0-1.2.1/releases/latest)**:
 
 - **[NexoKnights_1.2.1.apk (~512 МБ)](https://github.com/Dailhiso7/Lego-nexo-knights-merlok-2.0-1.2.1/releases/download/v1.2.1/NexoKnights_1.2.1.apk)**
+- Поддерживаемые озвучки: Русская (ru), Польская (pl) и Английская (en-US) — переключаются прямо в настройках игры
 
 ## Что именно было найдено и исправлено
 
@@ -60,7 +61,7 @@
 You can download the ready-to-install APK from the **[Releases](https://github.com/Dailhiso7/Lego-nexo-knights-merlok-2.0-1.2.1/releases/latest)** section:
 
 - **[NexoKnights_1.2.1.apk (~512 MB)](https://github.com/Dailhiso7/Lego-nexo-knights-merlok-2.0-1.2.1/releases/download/v1.2.1/NexoKnights_1.2.1.apk)**
-
+- Supported voice-over languages: Russian (ru), Polish (pl), and English (en-US) — these can be switched directly within the game interface
 ## What Was Found and Fixed
 
 ### 1. Disabling Update Checks and Reliable Launch With Internet Enabled

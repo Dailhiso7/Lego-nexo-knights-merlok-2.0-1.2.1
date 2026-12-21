@@ -77,6 +77,21 @@ You can download the ready-to-install APK from the **[Releases](https://github.c
 
 - **[NexoKnights_1.2.1.apk (~512 MB)](https://github.com/Dailhiso7/Lego-nexo-knights-merlok-2.0-1.2.1/releases/download/v1.2.1/NexoKnights_1.2.1.apk)**
 - Supported voice-over languages: Russian (ru), Polish (pl), and English (en-US) — these can be switched directly within the game interface
+
+## How to Install on Newer Android Versions (Android 14–16)
+
+Newer Android versions block installing older APKs with a low `targetSdk`. You can bypass this restriction directly on your phone without a PC or root:
+
+1. **Download the game APK** from Releases:
+2. **Install and start Shizuku** (video guide):
+   https://youtu.be/pLjp4wmA_CY?si=GpUgCrctnKE2Mwec
+3. **Download and install InstallWithOptions:**
+   https://github.com/zacharee/InstallWithOptions/releases
+4. **Grant Shizuku permission to InstallWithOptions**, open the app, and select the downloaded game APK.
+5. **Enable "Bypass Low Target SDK Block"** and tap **Install**.
+6. **Done — launch the game and play!**
+
+> **Note:** this method requires a device with 32-bit `armeabi-v7a` support. On strictly 64-bit-only (`arm64-v8a`) devices without a 32-bit compatibility layer, use a VM/emulator that supports `armeabi-v7a`.
 ## What Was Found and Fixed
 
 ### 1. Disabling Update Checks and Reliable Launch With Internet Enabled
